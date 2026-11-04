@@ -1,9 +1,12 @@
 package com.example.laborator4;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 import java.io.Serializable;
 import java.text.DecimalFormat;
 
-public class Adidas implements Serializable {
+public class Adidas implements Serializable, Parcelable {
     private String model;
     private int marime;
     private String culoare;
@@ -25,6 +28,48 @@ public class Adidas implements Serializable {
         this.editieLimitata = editieLimitata;
         this.gradConfort = gradConfort;
     }
+
+    protected Adidas(Parcel in) {
+        model = in.readString();
+        marime = in.readInt();
+        culoare = in.readString();
+        pret = in.readDouble();
+        categorie = in.readString();
+        material = in.readString();
+        inStoc = in.readByte() != 0;
+        editieLimitata = in.readByte() != 0;
+        gradConfort = in.readInt();
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeString(model);
+        dest.writeInt(marime);
+        dest.writeString(culoare);
+        dest.writeDouble(pret);
+        dest.writeString(categorie);
+        dest.writeString(material);
+        dest.writeByte((byte) (inStoc ? 1 : 0));
+        dest.writeByte((byte) (editieLimitata ? 1 : 0));
+        dest.writeInt(gradConfort);
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    public static final Creator<Adidas> CREATOR = new Creator<Adidas>() {
+        @Override
+        public Adidas createFromParcel(Parcel in) {
+            return new Adidas(in);
+        }
+
+        @Override
+        public Adidas[] newArray(int size) {
+            return new Adidas[size];
+        }
+    };
 
     public String getModel() {
         return model;
@@ -68,11 +113,9 @@ public class Adidas implements Serializable {
         return "Model: " + model + "\n" +
                 "Preț: " + df.format(pret) + " RON\n" +
                 "Mărime: " + marime + "\n" +
-                "Culoare: " + culoare + "\n" +
-                "Categorie: " + categorie + "\n" +
-                "Material: " + material + "\n" +
-                "Stoc: " + (inStoc ? "Disponibil" : "Indisponibil") + "\n" +
-                "Ediție Limitată: " + (editieLimitata ? "Da" : "Nu") + "\n" +
-                "Confort: " + gradConfort + "/5";
+                "Stoc: " + (inStoc ? "Disponibil" : "Indisponibil") + "\n";
+
     }
+
+
 }
