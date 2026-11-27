@@ -15,12 +15,11 @@ public class AdidasAdapter extends BaseAdapter {
     private Context context;
     private int resource;
 
-    public AdidasAdapter(Context context, int resource, List<Adidas> adidasi) {
+    public AdidasAdapter(List<Adidas> adidasi, Context context, int resource) {
+        this.adidasi = adidasi;
         this.context = context;
         this.resource = resource;
-        this.adidasi = adidasi;
     }
-
 
     @Override
     public int getCount() {

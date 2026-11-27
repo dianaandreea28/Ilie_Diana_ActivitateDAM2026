@@ -1,0 +1,6 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.Ilie_Diana_ActivitateDAM2026" parent="Theme.Material3.DayNight">
+    </style>
+
+    <style name="Theme.Ilie_Diana_ActivitateDAM2026" parent="Base.Theme.Ilie_Diana_ActivitateDAM2026" />
+</resources>

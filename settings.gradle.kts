@@ -25,3 +25,5 @@ dependencyResolutionManagement {
 rootProject.name = "Ilie_Diana_ActivitateDAM2026"
 include(":Laborator2-3")
 include(":Laborator4-6")
+include(":laborator8")
+include(":laborator9")

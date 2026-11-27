@@ -17,7 +17,9 @@ import java.util.ArrayList;
 public class AfisareAdidas extends AppCompatActivity {
 
     private ArrayList<Adidas> lista;
-    private ArrayAdapter<Adidas> adapter;
+    ArrayList<AdidasiExistenti> listaExistenti = new ArrayList<>();
+
+    private AdidasAdapter adapter=null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,10 +35,13 @@ public class AfisareAdidas extends AppCompatActivity {
 
         ListView lvAfisare = findViewById(R.id.lvAfisare);
 
+
         lista = (ArrayList<Adidas>) getIntent().getSerializableExtra("lista_adidas");
 
+
         if (lista != null) {
-            adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, lista);
+            //adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, lista);
+            adapter=new AdidasAdapter(lista, this, R.layout.pt_adapter);
             lvAfisare.setAdapter(adapter);
 
             lvAfisare.setOnItemClickListener((parent, view, position, id) -> {
