@@ -13,7 +13,6 @@ public class MainActivity3 extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main3);
 
-        // Preia informațiile și le afișează (Punctul 9)
         Bundle extras = getIntent().getExtras();
         int n1 = 0, n2 = 0;
         if (extras != null) {
@@ -26,7 +25,6 @@ public class MainActivity3 extends AppCompatActivity {
         final int val1 = n1;
         final int val2 = n2;
 
-        // Trimite înapoi suma (Punctul 10)
         Button btnBack = findViewById(R.id.btnSendBack);
         btnBack.setOnClickListener(v -> {
             Intent returnIntent = new Intent();
@@ -34,7 +32,7 @@ public class MainActivity3 extends AppCompatActivity {
             returnIntent.putExtra("suma", val1 + val2);
 
             setResult(RESULT_OK, returnIntent);
-            finish(); // Închide fereastra și se întoarce la MainActivity2
+            finish();
         });
     }
 }

@@ -2,11 +2,14 @@ package com.example.laborator4;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Parcelable;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -46,20 +49,36 @@ public class AfisareAdidas extends AppCompatActivity {
 
             lvAfisare.setOnItemClickListener((parent, view, position, id) -> {
                 Adidas adidasSelectat = lista.get(position);
-                Toast.makeText(this, adidasSelectat.toString(), Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(AfisareAdidas.this, PreluareDateAdidas.class);
+                intent.putExtra("adidas_editat", (Parcelable) adidasSelectat);
+                intent.putExtra("pozitie", position);
+                launcherEditare.launch(intent);
             });
 
             lvAfisare.setOnItemLongClickListener((parent, view, position, id) -> {
                 Adidas adidasSters = lista.remove(position);
                 adapter.notifyDataSetChanged();
 
-                Intent intentReturn = new Intent();
-                intentReturn.putExtra("lista_actualizata", lista);
-                setResult(RESULT_OK, intentReturn);
-
                 Toast.makeText(this, "A fost șters produsul: " + adidasSters.getModel(), Toast.LENGTH_SHORT).show();
                 return true;
             });
         }
     }
+
+    private final ActivityResultLauncher<Intent> launcherEditare = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    Bundle bundle = result.getData().getBundleExtra("pachet_date");
+                    int pozitie = result.getData().getIntExtra("pozitie", -1);
+                    if (bundle != null && pozitie != -1) {
+                        Adidas adidasModificat = bundle.getParcelable("obiect_adidas");
+                        if (adidasModificat != null) {
+                            lista.set(pozitie, adidasModificat);
+                            adapter.notifyDataSetChanged();
+                        }
+                    }
+                }
+            }
+    );
 }

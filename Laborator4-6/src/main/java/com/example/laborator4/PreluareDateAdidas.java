@@ -24,6 +24,7 @@ public class PreluareDateAdidas extends AppCompatActivity {
     private Switch switchEditie;
     private RatingBar ratingBarConfort;
     private Button btnSalveaza;
+    private int pozitieEditare=-1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +41,20 @@ public class PreluareDateAdidas extends AppCompatActivity {
         switchEditie = findViewById(R.id.switchEditie);
         ratingBarConfort = findViewById(R.id.ratingBarConfort);
         btnSalveaza = findViewById(R.id.btnSalveaza);
+
+        if (getIntent().hasExtra("adidas_editat")) {
+            Adidas adidasExistenta = getIntent().getParcelableExtra("adidas_editat");
+            pozitieEditare = getIntent().getIntExtra("pozitie", -1);
+
+            if (adidasExistenta != null) {
+                etModel.setText(adidasExistenta.getModel());
+                etPret.setText(String.valueOf(adidasExistenta.getPret()));
+                cbInStoc.setChecked(adidasExistenta.isInStoc());
+                switchEditie.setChecked(adidasExistenta.isEditieLimitata());
+                ratingBarConfort.setRating(adidasExistenta.getGradConfort());
+                btnSalveaza.setText("Modificați adidas");
+            }
+        }
 
         String[] culori = {"Alb", "Negru", "Roșu", "Albastru"};
         ArrayAdapter<String> adapterCuloare = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, culori);
@@ -88,6 +103,7 @@ public class PreluareDateAdidas extends AppCompatActivity {
 
             Intent intentReturn = new Intent();
             intentReturn.putExtra("pachet_date", bundle);
+            intentReturn.putExtra("pozitie", pozitieEditare);
             setResult(RESULT_OK, intentReturn);
             finish();
         });

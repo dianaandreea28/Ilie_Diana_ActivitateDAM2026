@@ -10,7 +10,7 @@
         android:id="@+id/btnDeschideLista"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Deschide Galerie Adidas"
+        android:text="Deschide galerie adidas"
         android:textSize="18sp" />
 
 </LinearLayout>

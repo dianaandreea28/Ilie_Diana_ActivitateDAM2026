@@ -17,7 +17,6 @@ public class MainActivity2 extends AppCompatActivity {
                     Intent data = result.getData();
                     String raspuns = data.getStringExtra("raspuns_mesaj");
                     int suma = data.getIntExtra("suma", 0);
-                    // Afișează Toast cu rezultatul primit înapoi (Punctul 11)
                     Toast.makeText(this, raspuns + " | Suma este: " + suma, Toast.LENGTH_LONG).show();
                 }
             }
